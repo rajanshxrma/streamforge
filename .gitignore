@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# real source video and encode workspace -- not committed, see data/README.md
+data/raw/*.mp4
+build/
+
+# local scratch
+.DS_Store
+qos/results/*.json
+!results/report.json
+node_modules/
