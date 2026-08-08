@@ -20,7 +20,10 @@ from __future__ import annotations
 import json
 import subprocess
 from dataclasses import dataclass
+from math import gcd
 from pathlib import Path
+
+SOURCE_ASPECT = (16, 9)  # sintel_trailer-1080p.mp4 is exactly 1920x1080
 
 GOP_SIZE = 48  # frames; 2.0s at 24fps, matched to SEGMENT_DURATION below
 SEGMENT_DURATION = 2  # seconds, used by package_hls.py and package_dash.py
@@ -43,6 +46,30 @@ class Rendition:
     @property
     def bufsize_kbps(self) -> int:
         return self.video_kbps * 2
+
+    @property
+    def sar(self) -> tuple[int, int]:
+        """Sample aspect ratio that corrects this rendition's pixel dimensions back
+        to the source's exact 16:9 display aspect ratio.
+
+        `scale=-2:{h}` rounds width to the nearest even integer, which is exact for
+        720p/1080p (1280x720 and 1920x1080 are both precisely 16:9) but not for
+        240p/480p: 426x240 and 854x480 are the universal "240p"/"480p" pixel
+        dimensions (same ones YouTube and everyone else use) yet neither is
+        *exactly* 16:9 -- 426x240's true ratio is 71:40, not 16:9. ffmpeg's `-f dash`
+        muxer refuses to build one adaptation set out of representations whose
+        display aspect ratios don't match ("Conflicting stream aspect ratios values
+        in Adaptation Set"), which real-world DASH output for this exact ladder hits
+        immediately. The fix used here is the standard one: declare a non-1:1 SAR
+        that makes width*sar/height evaluate to exactly 16:9 for every rendition,
+        without changing a single encoded pixel -- the same mechanism broadcast and
+        anamorphic content has always used to declare "these stored pixels aren't
+        square, display them wider/narrower than they're stored."
+        """
+        num = SOURCE_ASPECT[0] * self.height
+        den = SOURCE_ASPECT[1] * self.width
+        g = gcd(num, den)
+        return num // g, den // g
 
 
 # The four-rung ladder, low to high.
@@ -68,13 +95,18 @@ def build_encode_cmd(source: Path, rendition: Rendition, out_path: Path) -> list
     while preserving the source aspect ratio -- height is the ladder's control
     variable, width falls out of it.
     """
+    sar_num, sar_den = rendition.sar
+    # setsar's `sar` ratio parser defaults to max=100 for numerator/denominator --
+    # too small to represent a ratio like 640/639, which silently collapses to 1:1
+    # without raising an error. max=10000 is comfortably above any ratio this
+    # ladder's four fixed resolutions can produce.
     return [
         "ffmpeg",
         "-y",
         "-i",
         str(source),
         "-vf",
-        f"scale=-2:{rendition.height}",
+        f"scale=-2:{rendition.height},setsar=sar={sar_num}/{sar_den}:max=10000",
         "-c:v",
         "libx264",
         "-profile:v",
