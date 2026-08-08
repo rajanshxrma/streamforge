@@ -1,0 +1,563 @@
+{
+  "generated_at": "2026-08-08T06:33:06.759929+00:00",
+  "matrix": {
+    "renditions": [
+      "1080p",
+      "240p",
+      "480p",
+      "720p"
+    ],
+    "profiles": [
+      "constrained",
+      "fast",
+      "slow",
+      "unconstrained"
+    ]
+  },
+  "rows": [
+    {
+      "rendition": "240p",
+      "profile": "unconstrained",
+      "level_index": 0,
+      "duration_s": 52.291666,
+      "play_window_s": 45.7425,
+      "startup_ms": 1027.8999999985099,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 351.3999999985099
+        },
+        {
+          "type": "playing",
+          "t": 1027.8999999985099
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "480p",
+      "profile": "unconstrained",
+      "level_index": 1,
+      "duration_s": 52.208333,
+      "play_window_s": 45.309,
+      "startup_ms": 315.3999999985099,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 173.59999999776483
+        },
+        {
+          "type": "playing",
+          "t": 315.3999999985099
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "720p",
+      "profile": "unconstrained",
+      "level_index": 2,
+      "duration_s": 52.208333,
+      "play_window_s": 45.420800000000746,
+      "startup_ms": 339.6000000014901,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 215.80000000074506
+        },
+        {
+          "type": "playing",
+          "t": 339.6000000014901
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "1080p",
+      "profile": "unconstrained",
+      "level_index": 3,
+      "duration_s": 52.208333,
+      "play_window_s": 45.958,
+      "startup_ms": 355.5999999977648,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 155.59999999776483
+        },
+        {
+          "type": "playing",
+          "t": 355.5999999977648
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "240p",
+      "profile": "fast",
+      "level_index": 0,
+      "duration_s": 52.208333,
+      "play_window_s": 45.544,
+      "startup_ms": 1013.8999999985099,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 585.6999999992549
+        },
+        {
+          "type": "playing",
+          "t": 1013.8999999985099
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "480p",
+      "profile": "fast",
+      "level_index": 1,
+      "duration_s": 52.208333,
+      "play_window_s": 46.36310000000149,
+      "startup_ms": 477.5,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 103.40000000223517
+        },
+        {
+          "type": "playing",
+          "t": 477.5
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "720p",
+      "profile": "fast",
+      "level_index": 2,
+      "duration_s": 52.208333,
+      "play_window_s": 47.17069999999926,
+      "startup_ms": 3069.5,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 990.1000000014901
+        },
+        {
+          "type": "playing",
+          "t": 3069.5
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "1080p",
+      "profile": "fast",
+      "level_index": 3,
+      "duration_s": 52.208333,
+      "play_window_s": 46.94279999999702,
+      "startup_ms": 1990.6000000014901,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 124.40000000223517
+        },
+        {
+          "type": "playing",
+          "t": 1990.6000000014901
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "240p",
+      "profile": "slow",
+      "level_index": 0,
+      "duration_s": 52.208333,
+      "play_window_s": 46.04869999999926,
+      "startup_ms": 1063.300000000745,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 210.80000000074506
+        },
+        {
+          "type": "playing",
+          "t": 1063.300000000745
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "480p",
+      "profile": "slow",
+      "level_index": 1,
+      "duration_s": 52.208333,
+      "play_window_s": 46.99039999999851,
+      "startup_ms": 1623.1000000014901,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 210.5
+        },
+        {
+          "type": "playing",
+          "t": 1623.1000000014901
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "720p",
+      "profile": "slow",
+      "level_index": 2,
+      "duration_s": 52.208333,
+      "play_window_s": 49.08080000000074,
+      "startup_ms": 3091.5,
+      "rebuffer_ratio": 0.09502697592548724,
+      "stall_count": 5,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 279.9000000022352
+        },
+        {
+          "type": "playing",
+          "t": 3091.5
+        },
+        {
+          "type": "waiting",
+          "t": 5011.699999999255
+        },
+        {
+          "type": "playing",
+          "t": 5421.60000000149
+        },
+        {
+          "type": "waiting",
+          "t": 7428.300000000745
+        },
+        {
+          "type": "playing",
+          "t": 7505.10000000149
+        },
+        {
+          "type": "waiting",
+          "t": 9510.5
+        },
+        {
+          "type": "playing",
+          "t": 10019.699999999255
+        },
+        {
+          "type": "waiting",
+          "t": 26020.699999999255
+        },
+        {
+          "type": "playing",
+          "t": 28963.699999999255
+        },
+        {
+          "type": "waiting",
+          "t": 48355.699999999255
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "1080p",
+      "profile": "slow",
+      "level_index": 3,
+      "duration_s": 52.208333,
+      "play_window_s": 51.18929999999702,
+      "startup_ms": 6618.60000000149,
+      "rebuffer_ratio": 0.4842086139094447,
+      "stall_count": 7,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 597.6000000014901
+        },
+        {
+          "type": "playing",
+          "t": 6618.60000000149
+        },
+        {
+          "type": "waiting",
+          "t": 8538.60000000149
+        },
+        {
+          "type": "playing",
+          "t": 11393.39999999851
+        },
+        {
+          "type": "waiting",
+          "t": 13401.39999999851
+        },
+        {
+          "type": "playing",
+          "t": 15437
+        },
+        {
+          "type": "waiting",
+          "t": 17443.699999999255
+        },
+        {
+          "type": "playing",
+          "t": 20213.89999999851
+        },
+        {
+          "type": "waiting",
+          "t": 22222.89999999851
+        },
+        {
+          "type": "playing",
+          "t": 23684.89999999851
+        },
+        {
+          "type": "waiting",
+          "t": 27675.60000000149
+        },
+        {
+          "type": "playing",
+          "t": 33812.199999999255
+        },
+        {
+          "type": "waiting",
+          "t": 37715.300000000745
+        },
+        {
+          "type": "playing",
+          "t": 46911.800000000745
+        },
+        {
+          "type": "waiting",
+          "t": 50858.699999999255
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "240p",
+      "profile": "constrained",
+      "level_index": 0,
+      "duration_s": 52.208333,
+      "play_window_s": 47.33789999999851,
+      "startup_ms": 2612.89999999851,
+      "rebuffer_ratio": 0.0,
+      "stall_count": 0,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 663.2999999970198
+        },
+        {
+          "type": "playing",
+          "t": 2612.89999999851
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "480p",
+      "profile": "constrained",
+      "level_index": 1,
+      "duration_s": 52.208333,
+      "play_window_s": 51.57389999999851,
+      "startup_ms": 7858,
+      "rebuffer_ratio": 0.2446857809860249,
+      "stall_count": 6,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 1519.800000000745
+        },
+        {
+          "type": "playing",
+          "t": 7858
+        },
+        {
+          "type": "waiting",
+          "t": 9815.900000002235
+        },
+        {
+          "type": "playing",
+          "t": 10685.199999999255
+        },
+        {
+          "type": "waiting",
+          "t": 12802.199999999255
+        },
+        {
+          "type": "playing",
+          "t": 13707
+        },
+        {
+          "type": "waiting",
+          "t": 15857
+        },
+        {
+          "type": "playing",
+          "t": 20263.199999999255
+        },
+        {
+          "type": "waiting",
+          "t": 22163
+        },
+        {
+          "type": "playing",
+          "t": 23142
+        },
+        {
+          "type": "waiting",
+          "t": 31155.900000002235
+        },
+        {
+          "type": "playing",
+          "t": 33521
+        },
+        {
+          "type": "waiting",
+          "t": 43503.10000000149
+        },
+        {
+          "type": "playing",
+          "t": 46598.10000000149
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "720p",
+      "profile": "constrained",
+      "level_index": 2,
+      "duration_s": 52.208333,
+      "play_window_s": 51.79360000000149,
+      "startup_ms": 7065,
+      "rebuffer_ratio": 0.5567290167124016,
+      "stall_count": 6,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 313.5
+        },
+        {
+          "type": "playing",
+          "t": 7065
+        },
+        {
+          "type": "waiting",
+          "t": 8985.10000000149
+        },
+        {
+          "type": "playing",
+          "t": 12892.10000000149
+        },
+        {
+          "type": "waiting",
+          "t": 14900.10000000149
+        },
+        {
+          "type": "playing",
+          "t": 18406.699999999255
+        },
+        {
+          "type": "waiting",
+          "t": 20359.5
+        },
+        {
+          "type": "playing",
+          "t": 24899.89999999851
+        },
+        {
+          "type": "waiting",
+          "t": 26908.300000000745
+        },
+        {
+          "type": "playing",
+          "t": 32293.300000000745
+        },
+        {
+          "type": "waiting",
+          "t": 36289.10000000149
+        },
+        {
+          "type": "playing",
+          "t": 44457.800000000745
+        },
+        {
+          "type": "waiting",
+          "t": 48466.300000000745
+        }
+      ],
+      "error": null
+    },
+    {
+      "rendition": "1080p",
+      "profile": "constrained",
+      "level_index": 3,
+      "duration_s": 52.208333,
+      "play_window_s": 56.58489999999851,
+      "startup_ms": 11784,
+      "rebuffer_ratio": 0.6578009327576569,
+      "stall_count": 4,
+      "events": [
+        {
+          "type": "waiting",
+          "t": 324.6000000014901
+        },
+        {
+          "type": "playing",
+          "t": 11784
+        },
+        {
+          "type": "waiting",
+          "t": 13707.5
+        },
+        {
+          "type": "playing",
+          "t": 23590.20000000298
+        },
+        {
+          "type": "waiting",
+          "t": 25598.10000000149
+        },
+        {
+          "type": "playing",
+          "t": 35136.5
+        },
+        {
+          "type": "waiting",
+          "t": 37155.10000000149
+        },
+        {
+          "type": "playing",
+          "t": 50726.300000000745
+        },
+        {
+          "type": "waiting",
+          "t": 52355.60000000149
+        }
+      ],
+      "error": null
+    }
+  ]
+}
