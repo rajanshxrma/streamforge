@@ -62,6 +62,23 @@ def _wait_for_new_job(client, before: set[str], timeout_s: float = 60.0) -> str:
     raise TimeoutError("worker did not produce a new packaged/{job_id}/ prefix in time")
 
 
+def _wait_for_object(url: str, timeout_s: float = 60.0) -> httpx.Response:
+    """upload_dir() uploads objects one at a time in filename-sorted order, so a
+    job's prefix can appear in MinIO's listing (the moment its first object
+    lands) well before master.m3u8 itself -- master.m3u8 sorts after every
+    rendition dir and dash/, but before thumbs/, in that walk. Poll the object
+    itself rather than trusting prefix-appeared to mean "job done".
+    """
+    deadline = time.monotonic() + timeout_s
+    last_resp = None
+    while time.monotonic() < deadline:
+        last_resp = httpx.get(url, timeout=10)
+        if last_resp.status_code == 200:
+            return last_resp
+        time.sleep(1)
+    raise TimeoutError(f"{url} never returned 200 (last: {last_resp.status_code if last_resp else 'no response'})")
+
+
 def test_upload_triggers_webhook_and_produces_fetchable_packaged_output():
     client = get_s3_client(endpoint_url=ENDPOINT)
     before = _existing_packaged_prefixes(client)
@@ -72,8 +89,7 @@ def test_upload_triggers_webhook_and_produces_fetchable_packaged_output():
     job_id = _wait_for_new_job(client, before)
 
     master_url = f"{ENDPOINT}/packaged/{job_id}/master.m3u8"
-    resp = httpx.get(master_url, timeout=10)
-    assert resp.status_code == 200
+    resp = _wait_for_object(master_url)
     assert resp.text.startswith("#EXTM3U")
     assert resp.text.count("#EXT-X-STREAM-INF:") == 4
 
