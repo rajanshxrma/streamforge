@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>streamforge qos player</title>
+</head>
+<body>
+<video id="video" muted playsinline width="640" height="360"></video>
+<script src="vendor/hls.min.js"></script>
+<script>
+// Driven entirely by harness.py via page.evaluate(); nothing here runs on its
+// own. `playing`/`waiting` listeners forward every real <video> element event
+// to Python through window.sfReportEvent (installed by Playwright's
+// expose_function before this page loads), plus keep a local copy in
+// window.sfEvents as a fallback the harness can read back at the end.
+
+window.sfEvents = [];
+
+function sfRecord(type) {
+  const t = performance.now();
+  window.sfEvents.push({type: type, t: t});
+  if (window.sfReportEvent) {
+    window.sfReportEvent(type, t);
+  }
+}
+
+const video = document.getElementById('video');
+window.video = video; // explicit window property so page.evaluate/wait_for_function can see it
+video.addEventListener('playing', function () { sfRecord('playing'); });
+video.addEventListener('waiting', function () { sfRecord('waiting'); });
+
+window.sfHls = null;
+
+// Loads masterUrl, waits for hls.js to parse the manifest, then pins playback
+// to the level whose height matches targetHeight -- setting hls.js's
+// `currentLevel` (rather than leaving it at -1/auto) is what disables ABR, so
+// every run measures exactly one rendition in isolation, never a mid-run
+// switch.
+window.sfLoad = function (masterUrl, targetHeight) {
+  return new Promise(function (resolve, reject) {
+    if (window.sfHls) {
+      window.sfHls.destroy();
+    }
+    const hls = new Hls({ startLevel: -1 });
+    window.sfHls = hls;
+    hls.on(Hls.Events.MANIFEST_PARSED, function (event, data) {
+      let idx = data.levels.findIndex(function (l) { return l.height === targetHeight; });
+      if (idx === -1) idx = 0;
+      hls.currentLevel = idx;
+      resolve({ levelIndex: idx, numLevels: data.levels.length });
+    });
+    hls.on(Hls.Events.ERROR, function (event, data) {
+      if (data.fatal) {
+        reject(new Error('hls.js fatal error: ' + data.type + ' / ' + data.details));
+      }
+    });
+    hls.loadSource(masterUrl);
+    hls.attachMedia(video);
+  });
+};
+
+window.sfPlay = function () {
+  window.sfEvents = [];
+  window.sfPlayStartT = performance.now();
+  return video.play();
+};
+
+window.sfPause = function () {
+  video.pause();
+};
+
+window.sfDuration = function () {
+  return video.duration;
+};
+</script>
+</body>
+</html>
