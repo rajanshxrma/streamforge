@@ -7,8 +7,8 @@
 # webhook, the local stand-in for what a real S3 bucket notification -> Lambda
 # trigger would do.
 #
-# minio/mc's image ships neither curl nor wget, so readiness checks below use
-# bash's /dev/tcp pseudo-device for a plain TCP-connect probe instead.
+# Readiness checks below use bash's /dev/tcp pseudo-device for a plain
+# TCP-connect probe, so the image needs neither curl nor wget.
 set -eu
 
 tcp_up() {

@@ -1,6 +1,7 @@
 services:
   minio:
-    image: minio/minio:latest
+    # minio stopped publishing images; this is the community fork, which bundles mc.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     command: server /data --console-address ":9001"
     ports:
       - "9000:9000"
@@ -29,7 +30,7 @@ services:
         condition: service_healthy
 
   minio-init:
-    image: minio/mc:latest
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     depends_on:
       minio:
         condition: service_healthy
