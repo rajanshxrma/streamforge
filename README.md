@@ -59,3 +59,5 @@ The [packaging test](tests/integration/test_manifests_valid.py) compares the dem
 The worker handles jobs synchronously, uses a fixed ladder for all sources, and publishes directly from a public-read local MinIO bucket. The QoS harness measures HLS playback. CI uses the committed five-second fixture, and the 16-session report comes from a local run against the full trailer.
 
 [MIT license](LICENSE) · [Vendored hls.js attribution](src/streamforge/qos/vendor/NOTICE.md)
+
+Found this useful? A star helps other people find the project.
